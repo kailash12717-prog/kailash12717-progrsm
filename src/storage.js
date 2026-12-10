@@ -15,6 +15,14 @@ export function isNativePlatform() {
   return Boolean(capacitor?.isNativePlatform?.() ?? capacitor?.isNative);
 }
 
+// Capacitor plugins only exist in the Android build. A variable specifier keeps
+// the web bundle resolvable and throws a normal error when the plugin is absent.
+const FILESYSTEM_SPECIFIER = '@capacitor/filesystem';
+
+async function loadCapacitorFilesystem() {
+  return import(/* @vite-ignore */ FILESYSTEM_SPECIFIER);
+}
+
 export function formatBytes(bytes, digits = 1) {
   const value = Number(bytes);
   if (!Number.isFinite(value) || value < 0) return '—';
