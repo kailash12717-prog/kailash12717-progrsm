@@ -67,14 +67,12 @@ export function launchStatusText(launch) {
   return 'No launch method has been verified for the installed game build yet. Run "Check launch method" once; the Open Trainz button appears only if Android confirms it.';
 }
 
+const LAUNCHER_SPECIFIERS = ['@capacitor/app-launcher', 'capacitor-app-launcher'];
+
 async function loadLauncher() {
-  const attempts = [
-    () => import('@capacitor/app-launcher'),
-    () => import('capacitor-app-launcher')
-  ];
-  for (const attempt of attempts) {
+  for (const specifier of LAUNCHER_SPECIFIERS) {
     try {
-      const module = await attempt();
+      const module = await import(/* @vite-ignore */ specifier);
       const plugin = module.AppLauncher || module.default || module;
       if (plugin) return plugin;
     } catch {
