@@ -131,5 +131,6 @@ export class Sha256 {
 }
 
 export function sha256Hex(bytes) {
-  return new Sha256().update(bytes).digestHex();
+  const data = typeof bytes === 'string' ? new TextEncoder().encode(bytes) : bytes;
+  return new Sha256().update(data).digestHex();
 }
