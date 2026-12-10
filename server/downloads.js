@@ -33,23 +33,23 @@ export function issueDownloadToken({ uid, orderId, productId = '' }) {
 
 export function verifyDownloadToken(token) {
   const parts = String(token || '').split('.');
-  if (parts.length !== 2) throw new DownloadError('Malformed download authorization', 401, 'token_malformed');
+  if (parts.length !== 2) throw new DownloadError('Malformed download authorization', 403, 'token_malformed');
   const [body, signature] = parts;
   const expected = crypto.createHmac('sha256', signingSecret()).update(body).digest('base64url');
   const given = Buffer.from(signature, 'utf8');
   const wanted = Buffer.from(expected, 'utf8');
   if (given.length !== wanted.length || !crypto.timingSafeEqual(given, wanted)) {
-    throw new DownloadError('Invalid download authorization', 401, 'token_invalid');
+    throw new DownloadError('Invalid download authorization', 403, 'token_invalid');
   }
   let payload;
   try {
     payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
   } catch {
-    throw new DownloadError('Invalid download authorization', 401, 'token_invalid');
+    throw new DownloadError('Invalid download authorization', 403, 'token_invalid');
   }
-  if (!payload || !payload.oid || !payload.sub) throw new DownloadError('Invalid download authorization', 401, 'token_invalid');
+  if (!payload || !payload.oid || !payload.sub) throw new DownloadError('Invalid download authorization', 403, 'token_invalid');
   if (Number(payload.exp) * 1000 <= Date.now()) {
-    throw new DownloadError('This download authorization expired. Tap DOWNLOAD again.', 401, 'token_expired');
+    throw new DownloadError('This download authorization expired. Tap DOWNLOAD again.', 403, 'token_expired');
   }
   return payload;
 }
