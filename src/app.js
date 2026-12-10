@@ -233,7 +233,7 @@ export async function boot() {
     const config = await api.config();
     state.config = config;
 
-    if (config.demo || !config.firebase) {
+    if (config.demo || config.demoMode || !config.firebase) {
       state.demo = true;
       setTokenProvider(async () => demoToken);
       state.view = 'login';
