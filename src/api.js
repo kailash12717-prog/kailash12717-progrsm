@@ -56,6 +56,11 @@ export const api = {
   me: () => request('/api/me'),
   purchases: () => request('/api/purchases'),
   authorizeDownload: (orderId) => request('/api/download/authorize', { method: 'POST', body: { orderId } }),
-  verifyDigest: (orderId, sha256) => request('/api/download/verify', { method: 'POST', body: { orderId, sha256 } }),
+  verifyDigest: async (orderId, sha256) => {
+    const result = await request('/api/download/verify', { method: 'POST', body: { orderId, sha256 } });
+    // The API reports `match` as a boolean; every caller compares the string states.
+    const match = result.match === true ? 'match' : result.match === false ? 'mismatch' : 'unverified';
+    return { ...result, match, matched: result.match === true };
+  },
   authToken: () => tokenProvider()
 };
