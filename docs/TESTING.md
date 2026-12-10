@@ -31,7 +31,7 @@ npm run build
 DZ7_DEMO_MODE=1 DZ7_SIGNING_SECRET=local-demo-secret npm start
 ```
 
-1. **Login** — press *Explore demo session*. The screen shows the demo badge; no real account is used.
+1. **Login** — press *Enter demo mode*. The screen shows the demo badge; no real account is used.
 2. **My Downloads** — four `DEMO ·` products appear with image, category, size, version and status.
    The pending order shows a locked state and explains why.
 3. **Download** — press DOWNLOAD on an approved product. The Downloading screen shows a live

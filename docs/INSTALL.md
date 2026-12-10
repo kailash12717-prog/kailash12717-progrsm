@@ -55,7 +55,7 @@ customer's own token, so your existing security rules still apply.
 DZ7_DEMO_MODE=1 DZ7_SIGNING_SECRET=local-demo-secret npm start
 ```
 
-Open the app and press **Explore demo session**. You get four `DEMO ·` sample orders: three
+Open the app and press **Enter demo mode**. You get four `DEMO ·` sample orders: three
 approved (real ZIP files, real SHA-256) and one pending that stays locked — the pending one
 demonstrates that an unapproved order cannot be downloaded.
 
