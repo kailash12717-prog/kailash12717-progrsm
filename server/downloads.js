@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { Readable } from 'node:stream';
 import { downloadTokenTtl, isAllowedFileHost, signingSecret } from './config.js';
 
 export class DownloadError extends Error {
