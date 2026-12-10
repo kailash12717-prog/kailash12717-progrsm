@@ -71,6 +71,30 @@ async function openFileHandle(key) {
   return root.getFileHandle(`${key}.zip`, { create: true });
 }
 
+/** Bytes already stored for this key, so an interrupted download can resume. */
+export async function existingSize(key) {
+  if (isNativePlatform()) {
+    try {
+      const { Filesystem, Directory } = await import('@capacitor/filesystem');
+      const stat = await Filesystem.stat({ path: `dangerzone7/${key}.zip`, directory: Directory.Data });
+      return Number(stat.size) || 0;
+    } catch {
+      return 0;
+    }
+  }
+  if (opfsSupported()) {
+    try {
+      const root = await navigator.storage.getDirectory();
+      const handle = await root.getFileHandle(`${key}.zip`);
+      const file = await handle.getFile();
+      return Number(file.size) || 0;
+    } catch {
+      return 0;
+    }
+  }
+  return 0;
+}
+
 export async function createSink({ key, fileName, expectedSize = 0, resumeFrom = 0 }) {
   const kind = (await detectStorage()).kind;
 
