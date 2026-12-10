@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "node server/index.js",
+    "demo": "DZ7_DEMO_MODE=1 node server/index.js",
     "build": "vite build",
     "start": "node server/index.js",
     "test": "node --test tests/"
