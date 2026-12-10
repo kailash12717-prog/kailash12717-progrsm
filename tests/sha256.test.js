@@ -27,5 +27,5 @@ test('incremental hashing across odd chunk sizes matches a single digest', () =>
     offset += size;
     index += 1;
   }
-  assert.equal(hasher.digest(), reference(payload));
+  assert.equal(hasher.digestHex(), reference(payload));
 });
