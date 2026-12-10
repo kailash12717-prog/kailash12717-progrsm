@@ -75,7 +75,7 @@ async function openFileHandle(key) {
 export async function existingSize(key) {
   if (isNativePlatform()) {
     try {
-      const { Filesystem, Directory } = await import('@capacitor/filesystem');
+      const { Filesystem, Directory } = await loadCapacitorFilesystem();
       const stat = await Filesystem.stat({ path: `dangerzone7/${key}.zip`, directory: Directory.Data });
       return Number(stat.size) || 0;
     } catch {
@@ -162,7 +162,7 @@ export async function createSink({ key, fileName, expectedSize = 0, resumeFrom =
   }
 
   if (kind === 'native') {
-    const { Filesystem, Directory } = await import('@capacitor/filesystem');
+    const { Filesystem, Directory } = await loadCapacitorFilesystem();
     const path = `dangerzone7/${key}.zip`;
     if (resumeFrom === 0) {
       await Filesystem.writeFile({ path, data: '', directory: Directory.Data, recursive: true });
@@ -283,7 +283,7 @@ function fromBase64(base64) {
  */
 export async function saveCopy(sink, fileName) {
   if (sink.kind === 'native') {
-    const { Filesystem, Directory } = await import('@capacitor/filesystem');
+    const { Filesystem, Directory } = await loadCapacitorFilesystem();
     const result = await Filesystem.copy({
       from: `dangerzone7/${sink.key}.zip`,
       to: `Download/${fileName}`,
